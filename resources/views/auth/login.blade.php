@@ -1,73 +1,194 @@
-@extends('layouts.app')
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - He Dimsum</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            max-width: 480px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px 24px;
+        }
+        .back-btn {
+            color: #333;
+            font-size: 20px;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .logo-wrapper {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .logo-wrapper img {
+            width: 130px;
+        }
+        .tagline {
+            text-align: center;
+            color: #F5A623;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 28px;
+        }
+        .form-control-custom {
+            border: 1px solid #D0021B;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 14px;
+        }
+        .form-control-custom:focus {
+            box-shadow: none;
+            border-color: #D0021B;
+        }
+        .toggle-password {
+            border: 1px solid #D0021B;
+            border-left: none;
+            background: #f5f5f5;
+            color: #666;
+        }
+        .forgot-link {
+            text-align: right;
+            font-size: 12.5px;
+            color: #D0021B;
+            font-weight: 600;
+            text-decoration: none;
+            display: block;
+            margin: 6px 0 20px;
+        }
+        .btn-login {
+            background: #D0021B;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 12px;
+            font-weight: 700;
+            width: 100%;
+        }
+        .register-text {
+            text-align: center;
+            font-size: 13px;
+            margin: 16px 0;
+        }
+        .register-text a {
+            color: #D0021B;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            font-size: 12.5px;
+            color: #555;
+            margin: 20px 0;
+        }
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid #ccc;
+        }
+        .divider:not(:empty)::before { margin-right: 10px; }
+        .divider:not(:empty)::after { margin-left: 10px; }
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .social-login a {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            text-decoration: none;
+        }
+        .fb-btn { background: #1877F2; color: #fff; }
+        .google-btn { background: #f1f1f1; color: #444; }
+        .bottom-links {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+        }
+        .bottom-links a {
+            color: #D0021B;
+            text-decoration: underline;
+        }
+        .text-danger-custom {
+            font-size: 12px;
+            color: #D0021B;
+        }
+    </style>
+</head>
+<body>
+    <a href="{{ url('/') }}" class="back-btn"><i class="bi bi-arrow-left"></i></a>
 
-@section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Login') }}</div>
-
-                <div class="card-body">
-                    <form method="POST" action="{{ route('login') }}">
-                        @csrf
-
-                        <div class="row mb-3">
-                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('Email Address') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-
-                                @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="password" class="col-md-4 col-form-label text-md-end">{{ __('Password') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
-
-                                @error('password')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <div class="col-md-6 offset-md-4">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
-
-                                    <label class="form-check-label" for="remember">
-                                        {{ __('Remember Me') }}
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row mb-0">
-                            <div class="col-md-8 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Login') }}
-                                </button>
-
-                                @if (Route::has('password.request'))
-                                    <a class="btn btn-link" href="{{ route('password.request') }}">
-                                        {{ __('Forgot Your Password?') }}
-                                    </a>
-                                @endif
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
+    <div class="logo-wrapper">
+        <img src="{{ asset('images/logo.png') }}" alt="He Dimsum">
     </div>
-</div>
-@endsection
+    <div class="tagline">Enaknya Nyapa Duluan!</div>
+
+    @if ($errors->any())
+        <div class="text-danger-custom mb-3">
+            {{ $errors->first() }}
+        </div>
+    @endif
+
+    <form method="POST" action="{{ route('login.submit') }}">
+        @csrf
+        <div class="mb-3">
+            <input type="email" name="email" class="form-control form-control-custom" placeholder="Email" value="{{ old('email') }}" required>
+        </div>
+
+        <div class="mb-1 input-group">
+            <input type="password" name="password" id="password" class="form-control form-control-custom" placeholder="Password" required>
+            <button type="button" class="btn toggle-password" onclick="togglePassword()">
+                <i class="bi bi-eye" id="toggleIcon"></i>
+            </button>
+        </div>
+
+        <a href="{{ route('password.request') }}" class="forgot-link">Lupa Password?</a>
+
+        <button type="submit" class="btn-login">Login</button>
+    </form>
+
+    <div class="register-text">
+        Don't have account? <a href="{{ route('register') }}">Register Now</a>
+    </div>
+
+    <div class="divider">Atau Login Dengan</div>
+
+    <div class="social-login">
+        <a href="#" class="fb-btn"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="google-btn"><i class="bi bi-google"></i></a>
+    </div>
+
+    <div class="bottom-links">
+        <a href="#">Ketentuan layanan</a>
+        <a href="#">Kebijakan Privasi</a>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const icon = document.getElementById('toggleIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        }
+    </script>
+</body>
+</html>
