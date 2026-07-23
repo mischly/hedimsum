@@ -3,6 +3,7 @@
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\MenuController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -22,3 +23,4 @@ Auth::routes();
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/about', [AboutController::class, 'index'])->name('about');
+    Route::get('/menu', [MenuController::class, 'index'])->name('menu.index');

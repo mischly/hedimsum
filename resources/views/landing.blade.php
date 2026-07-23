@@ -352,6 +352,10 @@
             color: #444;
             line-height: 1.5;
         }
+        .pesanSekarang {
+            text-decoration: none;
+            color: white;
+        }
     </style>
     @yield('styles')
 </head>
@@ -399,7 +403,7 @@
                 <a href="{{ route('login') }}" class="menu-btn btn-signin">Sign In</a>
             @endauth
             <a href="{{ url('/') }}" class="menu-btn">Home</a>
-            <a href="/" class="menu-btn">Menu</a>
+            <a href="{{ route('menu.index') }}" class="menu-btn">Menu</a>
             <a href="{{ route('about') }}" class="menu-btn">About Us</a>
         </div>
     </div>
@@ -442,9 +446,9 @@
             Buat nemenin meeting, lembur malam, atau pas kamu lagi butuh tenaga tambahan. Kasih tahu kami, dan kami siap meluncur ke tempatmu!
         </p>
         <div class="d-flex justify-content-center align-items-center gap-3">
-            <button class="btn-cta-red">Pesan Sekarang</button>
+            <button class="btn-cta-red"><a href="{{ route('menu.index') }}" class="pesanSekarang">Pesan Sekarang</a></button>
             <span class="cta-or">Atau</span>
-            <button class="btn-cta-red">Hubungi Kami!</button>
+            <button class="btn-cta-red"><a href="{{ route('about') }}" class="pesanSekarang">Hubungi Kami!  </a></button>
         </div>
     </div>
 
